@@ -73,6 +73,103 @@ To initialize it, just:
 CinehubDB db = CinehubAPI.getDBInstance();
 ```
 
+### Movies:
+#### getMovies:
+```java
+db.getMovies(
+    movies -> {
+        System.out.println("Movies:");
+        for (Movie movie : movies) {
+            // print movie
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+### Projection:
+#### getProjections:
+```java
+db.getProjections(
+    projections -> {
+        System.out.println("Projections:");
+        for (Projection projection : projections) {
+            // print projection
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+### Reservation:
+#### getReservations:
+```java
+db.getReservations(
+    reservations -> {
+        System.out.println("Reservations:");
+        for (Reservation reservation : reservations) {
+            // print reservation
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+### Room:
+#### getRooms:
+```java
+db.getRooms(
+    rooms -> {
+        System.out.println("Rooms:");
+        for (Room room : rooms) {
+            // print room
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+### RoomConfiguration:
+#### getRoomConfigurations:
+```java
+db.getRoomConfigurations(
+    roomConfigurations -> {
+        System.out.println("RoomConfigurations:");
+        for (RoomConfiguration roomConfiguration : roomConfigurations) {
+            // print roomConfiguration
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+### SeatReservation:
+#### getSeatReservations:
+```java
+db.getSeatReservations(
+    seatReservations -> {
+        System.out.println("SeatReservations:");
+        for (SeatReservation seatReservation : seatReservations) {
+            // print seatReservation
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+
 ### Users:
 #### getUsers:
 ```java
