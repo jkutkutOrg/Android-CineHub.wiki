@@ -89,6 +89,19 @@ db.getMovies(
 );
 ```
 
+#### getMovie:
+```java
+db.getMovie(
+    "movieId",
+    movie -> {
+        // print movie
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
 ### Projection:
 #### getProjections:
 ```java
@@ -105,6 +118,38 @@ db.getProjections(
 );
 ```
 
+#### getProjection:
+```java
+db.getProjection(
+    "projectionId",
+    projection -> {
+        // print projection
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+#### getProjectionConfiguration:
+```java
+db.getProjectionConfiguration(
+    "projectionId",
+    config -> {
+        for (char[] row : config.getSeats()) {
+            for (char seat : row) {
+                System.out.print(seat);
+            }
+            System.out.println();
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+
 ### Reservation:
 #### getReservations:
 ```java
@@ -114,6 +159,19 @@ db.getReservations(
         for (Reservation reservation : reservations) {
             // print reservation
         }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+#### getReservation:
+```java
+db.getReservation(
+    "reservationId",
+    reservation -> {
+        // print reservation
     },
     (error) -> {
         System.out.println("Error: " + error);
@@ -137,14 +195,29 @@ db.getRooms(
 );
 ```
 
-### RoomConfiguration:
-#### getRoomConfigurations:
+#### getRoom:
 ```java
-db.getRoomConfigurations(
-    roomConfigurations -> {
-        System.out.println("RoomConfigurations:");
-        for (RoomConfiguration roomConfiguration : roomConfigurations) {
-            // print roomConfiguration
+db.getRoom(
+    "roomId",
+    room -> {
+        // print room
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+#### getRoomConfiguration:
+```java
+db.getRoomConfiguration(
+    "roomId",
+    config -> {
+        for (char[] row : config.getSeats()) {
+            for (char seat : row) {
+                System.out.print(seat);
+            }
+            System.out.println();
         }
     },
     (error) -> {
@@ -169,6 +242,47 @@ db.getSeatReservations(
 );
 ```
 
+#### getSeatReservation:
+```java
+db.getSeatReservation(
+    "seatReservationId",
+    seatReservation -> {
+        // print seatReservation
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+### SpecialSeat:
+#### getSpecialSeats:
+```java
+db.getSpecialSeats(
+    specialSeats -> {
+        System.out.println("SpecialSeats:");
+        for (SpecialSeat specialSeat : specialSeats) {
+            // print specialSeat
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
+#### getSpecialSeat:
+```java
+db.getSpecialSeat(
+    "specialSeatId",
+    specialSeat -> {
+        // print specialSeat
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
 
 ### Users:
 #### getUsers:
@@ -189,6 +303,7 @@ db.getUsers(
     }
 );
 ```
+
 #### getUser:
 ```java
 db.getUser(
@@ -196,9 +311,9 @@ db.getUser(
     user -> {
         System.out.println("User:");
         System.out.println(String.format(
-                "Name: %s, Email: %s",
-                user.getName(),
-                user.getEmail()
+            "Name: %s, Email: %s",
+            user.getName(),
+            user.getEmail()
         ));
     },
     (error) -> {
@@ -206,6 +321,25 @@ db.getUser(
     }
 );
 ```
+
+#### getUserById:
+```java
+db.getUserById(
+    0,
+    user -> {
+        System.out.println("User:");
+        System.out.println(String.format(
+            "Name: %s, Email: %s",
+            user.getName(),
+            user.getEmail()
+        ));
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
 #### whoami:
 ```java
 db.whoami(
@@ -221,11 +355,6 @@ db.whoami(
         System.out.println("Error at me: " + error);
     }
 );
-```
-
-#### TODO:
-```java
-// This section is still in progress.
 ```
 
 ## Storage:
