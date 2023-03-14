@@ -379,10 +379,19 @@ db.getUserById(
 This interface allows to handle all the logic related with the file storage.
 To initialize it, just:
 ```java
-// This section is still in progress.
-// CinehubStorage auth = CinehubAPI.getStorageInstance();
+CinehubStorage auth = CinehubAPI.getStorageInstance();
 ```
-#### TODO:
+
+#### getBanner:
 ```java
-// This section is still in progress.
+storage.getBanner(
+    movie,
+    url -> {
+        print("Banner url: " + url);
+        // Glide this url
+    },
+    error -> {
+        print("Error: " + error);
+    }
+);
 ```
