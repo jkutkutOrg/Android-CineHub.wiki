@@ -65,6 +65,23 @@ auth.autoLogin(
 );
 ```
 
+#### whoami:
+```java
+db.whoami(
+    user -> {
+        System.out.println("Me:");
+        System.out.println(String.format(
+                "Name: %s, Email: %s",
+                user.getName(),
+                user.getEmail()
+        ));
+    },
+    (error) -> {
+        System.out.println("Error at me: " + error);
+    }
+);
+```
+
 ## DB:
 This interface allows to handle all the logic related with the database.
 To initialize it, just:
@@ -255,6 +272,24 @@ db.getSeatReservation(
 );
 ```
 
+#### addReservation:
+```java
+User usr = new User("marta@gmail.com", "Marta");
+Projection projection = new Projection(0, 0, "2023-03-30T18:42:00.000Z");
+ArrayList<Seat> seats = new ArrayList<>();
+seats.add(new Seat(2, 0));
+seats.add(new Seat(2, 1));
+seats.add(new Seat(2, 2));
+
+db.addReservation(
+    usr,
+    projection,
+    seats,
+    () -> running.set(VALID),
+    getFailureCallback()
+);
+```
+
 ### SpecialSeat:
 #### getSpecialSeats:
 ```java
@@ -336,23 +371,6 @@ db.getUserById(
     },
     (error) -> {
         System.out.println("Error: " + error);
-    }
-);
-```
-
-#### whoami:
-```java
-db.whoami(
-    user -> {
-        System.out.println("Me:");
-        System.out.println(String.format(
-                "Name: %s, Email: %s",
-                user.getName(),
-                user.getEmail()
-        ));
-    },
-    (error) -> {
-        System.out.println("Error at me: " + error);
     }
 );
 ```
