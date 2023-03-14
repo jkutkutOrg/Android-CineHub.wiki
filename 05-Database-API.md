@@ -196,6 +196,24 @@ db.getReservation(
 );
 ```
 
+#### addReservation:
+```java
+User usr = new User("marta@gmail.com", "Marta");
+Projection projection = new Projection(0, 0, "2023-03-30T18:42:00.000Z");
+ArrayList<Seat> seats = new ArrayList<>();
+seats.add(new Seat(2, 0));
+seats.add(new Seat(2, 1));
+seats.add(new Seat(2, 2));
+
+db.addReservation(
+    usr,
+    projection,
+    seats,
+    () -> running.set(VALID),
+    getFailureCallback()
+);
+```
+
 ### Room:
 #### getRooms:
 ```java
@@ -272,20 +290,21 @@ db.getSeatReservation(
 );
 ```
 
-#### addReservation:
+#### getSeatReservationUser:
 ```java
-User usr = new User("marta@gmail.com", "Marta");
-Projection projection = new Projection(0, 0, "2023-03-30T18:42:00.000Z");
-ArrayList<Seat> seats = new ArrayList<>();
-seats.add(new Seat(2, 0));
-seats.add(new Seat(2, 1));
-seats.add(new Seat(2, 2));
-
-db.addReservation(
-    usr,
-    projection,
-    seats,
-    () -> running.set(VALID),
+db.getUser(
+    "marta@gmail.com",
+    user -> db.getSeatReservationUser(
+        user,
+        reservations -> {
+            print("Reservations of user: " + reservations.size());
+            if (reservations.size() == 3)
+                running.set(VALID);
+            else
+                running.set(INVALID);
+        },
+        getFailureCallback()
+    ),
     getFailureCallback()
 );
 ```
