@@ -211,6 +211,22 @@ db.getReservation(
 );
 ```
 
+#### getReservationsIdsUser:
+```java
+db.getReservationsIdsUser(
+    0,
+    reservations -> {
+        System.out.println("Reservations:");
+        for (Integer reservation : reservations) {
+            // print reservation
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
 #### addReservation:
 ```java
 User usr = new User("marta@gmail.com", "Marta");
@@ -321,6 +337,22 @@ db.getUser(
         getFailureCallback()
     ),
     getFailureCallback()
+);
+```
+
+#### getSeatReservationReservation:
+```java
+db.getSeatReservationReservation(
+    0,
+    seatReservations -> {
+        System.out.println("SeatReservations:");
+        for (SeatReservation seatReservation : seatReservations) {
+            // print seatReservation
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
 );
 ```
 
