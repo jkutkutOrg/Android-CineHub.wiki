@@ -119,6 +119,21 @@ db.getMovie(
 );
 ```
 
+#### getMoviesWithBanner:
+```java
+db.getMoviesWithBanner(
+    movies -> {
+        System.out.println("Movies with banner:");
+        for (Movie movie : movies) {
+            // print movie
+        }
+    },
+    (error) -> {
+        System.out.println("Error: " + error);
+    }
+);
+```
+
 ### Projection:
 #### getProjections:
 ```java
